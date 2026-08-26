@@ -1,0 +1,36 @@
+# 环境变量 / API 密钥
+.env
+.env.*
+
+# IDE 配置
+.idea/
+.vscode/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+venv/
+.venv/
+
+# Jupyter Notebook 检查点
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# BM25 / FAISS 检索索引（运行时生成）
+db/
+*.bm25
+*.faiss
+
+# Ragas 评估缓存（每次运行自动生成）
+ragas_eval.json
+*.eval.json
+
+# 实验产物与临时输出
+experiments/
+0.json
+
+Test/
+.Test/
