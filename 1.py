@@ -17,7 +17,7 @@ import pandas as pd
 from ragas import SingleTurnSample
 
 from langchain_community.embeddings import DashScopeEmbeddings
-from langchain_core.vectorstores import InMemoryVectorStore
+from langchain_community.vectorstores import FAISS  # 稠密向量检索（FAISS）
 from langchain_text_splitters import  RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 from langchain.tools import tool
@@ -123,7 +123,7 @@ if os.path.exists(bm25_index_path):
 # for chunk in ds:
 # =================== 2. 加载并切分文档===================
 docs = ""
-with open(r"D:\pycharm\Code\Agentic_RAG\Test\resources\BOOK.md", "r", encoding="utf-8") as f:
+with open("resources/BOOK.md", "r", encoding="utf-8") as f:
     text = f.read()
 
 recursive_splitter = RecursiveCharacterTextSplitter(
@@ -177,9 +177,9 @@ embeddings = DashScopeEmbeddings(
     model="text-embedding-v3",
     dashscope_api_key=os.getenv("DASHSCOPE_API_KEY")
 )
-vectorstore = InMemoryVectorStore(embeddings)
-vectorstore.add_documents(ds)
-retriever = vectorstore.as_retriever(kw_args={"k": 3})
+# 稠密向量检索：FAISS（每次运行在内存中构建）
+vectorstore = FAISS.from_documents(ds, embeddings)
+retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
 print(f"知识库已就绪: {len(ds)} 个文档切片")
 
