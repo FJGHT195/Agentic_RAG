@@ -120,5 +120,5 @@ python ragas_cn_judge.py           # 中文裁判 prompt + 裁判 / 生成模型
 
 ## License
 
-[待定，如 MIT]
+[待定]
 
